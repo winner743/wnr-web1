@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>wnr</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;display:grid;place-items:center;padding:20px;font-family:system-ui,sans-serif;color:#fff;background:linear-gradient(135deg,#0f0c29,#302b63,#24243e)}
+main{width:100%;max-width:420px;padding:32px 24px;text-align:center;border-radius:24px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(12px);box-shadow:0 20px 50px rgba(0,0,0,.4)}
+h1{font-size:2.4rem;margin-bottom:8px;background:linear-gradient(90deg,#f472b6,#a78bfa,#38bdf8);-webkit-background-clip:text;background-clip:text;color:transparent}
+p{opacity:.8;margin-bottom:24px}
+button{width:100%;padding:14px;margin-top:12px;border:0;border-radius:14px;font:inherit;font-weight:700;cursor:pointer;transition:transform .15s,box-shadow .15s}
+button:active{transform:scale(.96)}
+.primary{color:#1e1b2e;background:linear-gradient(90deg,#f472b6,#a78bfa);box-shadow:0 8px 24px rgba(244,114,182,.4)}
+.secondary{color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25)}
+body.light{color:#1e1b2e;background:linear-gradient(135deg,#fdf2f8,#ede9fe,#e0f2fe)}
+body.light main{background:rgba(255,255,255,.7);border-color:#fff}
+body.light .secondary{color:#1e1b2e;background:#fff;border-color:#ddd6fe}
+#message{min-height:1.5em;margin:20px 0 0}
+</style>
+</head>
+<body>
+<main>
+<h1>Halo!</h1>
+<p>Selamat datang di web wnr 🌸</p>
+<button class="primary" id="greet">Klik aku</button>
+<button class="secondary" id="theme">Ganti tema</button>
+<p id="message" aria-live="polite"></p>
+</main>
+<script>
+let count = 0;
+document.getElementById('greet').onclick = () => {
+  count += 1;
+  document.getElementById('message').textContent = 'Kamu sudah klik ' + count + ' kali ✨';
+};
+document.getElementById('theme').onclick = () => document.body.classList.toggle('light');
+</script>
+</body>
+</html>
