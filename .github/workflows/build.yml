@@ -1,0 +1,41 @@
+name: build
+on:
+  workflow_dispatch:
+  push:
+    paths: ['android/**', 'windows/**', '.github/workflows/build.yml']
+concurrency:
+  group: build
+  cancel-in-progress: true
+permissions:
+  contents: write
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: '17' }
+      - uses: gradle/actions/setup-gradle@v5
+        with: { gradle-version: '8.9' }
+      - run: gradle -p android assembleDebug
+      - run: cp android/app/build/outputs/apk/debug/app-debug.apk wnr.apk
+      - uses: actions/upload-artifact@v4
+        with: { name: apk, path: wnr.apk }
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-dotnet@v5
+        with: { dotnet-version: '8.0.x' }
+      - run: dotnet publish windows/wnr.csproj -c Release -r win-x64 --self-contained -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o out
+      - uses: actions/upload-artifact@v4
+        with: { name: exe, path: out/wnr.exe }
+  release:
+    needs: [android, windows]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v5
+        with: { merge-multiple: true }
+      - run: gh release create "v${{ github.run_number }}-${{ github.run_attempt }}" wnr.apk wnr.exe --repo "${{ github.repository }}" --title "wnr ${{ github.run_number }}" --latest
+        env:
+          GH_TOKEN: ${{ github.token }}
